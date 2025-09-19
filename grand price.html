@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="si">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ad Banner</title>
+  <style>
+    :root{
+      --banner-width: 1200px;
+      --banner-height: 628px;
+      --radius: 14px;
+      --cta-bg: #0A58A5;
+      --cta-hover: #ff3333;
+    }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:#f3f4f6;
+    }
+    .banner {
+      width: min(95vw, var(--banner-width));
+      height: calc(min(95vw, var(--banner-width)) * 0.5233);
+      max-height: var(--banner-height);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: 0 12px 30px rgba(10,10,10,0.15);
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: #222;
+    }
+    /* Animated gradient background */
+    .banner::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(270deg, #ffcc33, #ff6666, #ff33cc, #33ccff);
+      background-size: 800% 800%;
+      animation: gradientMove 12s ease infinite;
+      z-index:0;
+    }
+    @keyframes gradientMove {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    /* Headline box */
+    .headline-box{
+      position:relative;
+      z-index:2;
+      background: rgba(255,255,255,0.95);
+      padding: 20px 30px;
+      border-radius: 12px;
+      text-align:center;
+      max-width: 90%;
+      transform: translateY(-12%);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(-20px);}
+      to {opacity:1; transform:translateY(-12%);}
+    }
+    .headline{
+      margin:0;
+      font-size: clamp(18px, 3.8vw, 36px);
+      line-height:1.35;
+      font-weight:700;
+      color:#222;
+    }
+    /* CTA button */
+    .cta-wrap{
+      position:relative;
+      z-index:2;
+      display:flex;
+      justify-content:center;
+      width:100%;
+      margin-top: 22px;
+    }
+    .cta{
+      display:inline-block;
+      text-decoration:none;
+      padding: 14px 42px;
+      border-radius:10px;
+      font-weight:700;
+      font-size: clamp(14px, 2.2vw, 20px);
+      background: var(--cta-bg);
+      color:white;
+      box-shadow: 0 8px 18px rgba(10,88,165,0.28);
+      animation: pulse 2s infinite;
+      transition: transform .2s ease, background .2s ease;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(10,88,165, 0.6); }
+      70% { box-shadow: 0 0 0 20px rgba(10,88,165, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(10,88,165, 0); }
+    }
+    .cta:hover{
+      transform: scale(1.08);
+      background: var(--cta-hover);
+    }
+    .footer{
+      position:absolute;
+      right:14px;
+      bottom:12px;
+      z-index:2;
+      font-size:12px;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="headline-box">
+      <!-- Sinhala Title -->
+      <h1 class="headline">
+        🎉 සුභ පැතුම්! ඔබ VIP වීඩියෝස් නොමිලේ නැරඹීමට ⭐ සුදුසුකම් ලබා  ඇත.<br>
+        🎥 වීඩියෝ නැරඹීමට පහළ <b>JOIN NOW</b> බොත්තම ක්ලික් කරන්න ⬇️
+      </h1>
+      <!-- English Title -->
+      <h1 class="headline" style="margin-top:16px; font-size:clamp(16px,3vw,28px); color:#444;">
+        🎉 Congratulations! You are eligible to watch ⭐ VIP videos for FREE.<br>
+        🎥 Click the <b>JOIN NOW</b> button below ⬇️ to start watching.
+      </h1>
+      <div class="cta-wrap">
+        <a class="cta" href="https://t.me/slnewhub" target="_blank" rel="noopener noreferrer">
+          🚀 JOIN NOW
+        </a>
+      </div>
+    </div>
+    <div class="footer">Terms &amp; conditions apply</div>
+  </div>
+</body>
+</html>
